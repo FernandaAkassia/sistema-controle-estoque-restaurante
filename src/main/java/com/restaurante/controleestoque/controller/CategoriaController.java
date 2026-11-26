@@ -10,6 +10,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.DeleteMapping;
 
 @RestController
 public class CategoriaController {
@@ -34,6 +36,19 @@ public class CategoriaController {
     public Categoria buscarCategoriaPorId(@PathVariable Long id) {
         return categoriaService.buscarCategoriaPorId(id)
                 .orElseThrow(() -> new RuntimeException("Categoria não encontrada"));
+    }
+
+    @PutMapping("/categorias/{id}")
+    public Categoria atualizarCategoria(
+            @PathVariable Long id,
+            @RequestBody Categoria categoria) {
+
+        return categoriaService.atualizarCategoria(id, categoria);
+    }
+
+    @DeleteMapping("/categorias/{id}")
+    public void excluirCategoria(@PathVariable Long id) {
+        categoriaService.excluirCategoria(id);
     }
 
 }
