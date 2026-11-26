@@ -9,6 +9,10 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
+import java.util.List;
+
+import org.springframework.web.bind.annotation.GetMapping;
+
 @RestController
 public class MovimentacaoEstoqueController {
 
@@ -29,8 +33,12 @@ public class MovimentacaoEstoqueController {
                 request.tipo(),
                 request.quantidade(),
                 request.motivo(),
-                request.responsavel()
-        );
+                request.responsavel());
     }
-}
 
+    @GetMapping("/movimentacoes")
+    public List<MovimentacaoEstoque> listarMovimentacoes() {
+        return movimentacaoEstoqueService.listarMovimentacoes();
+    }
+    
+}

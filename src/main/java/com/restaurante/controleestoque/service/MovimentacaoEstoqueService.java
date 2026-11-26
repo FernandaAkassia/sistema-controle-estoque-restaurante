@@ -12,6 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.Locale;
+import java.util.List;
 
 @Service
 public class MovimentacaoEstoqueService {
@@ -92,4 +93,9 @@ public class MovimentacaoEstoqueService {
 
         return movimentacaoRepository.save(movimentacao);
     }
+
+    public List<MovimentacaoEstoque> listarMovimentacoes() {
+        return movimentacaoRepository.findAll();
+    }
+    
 }
